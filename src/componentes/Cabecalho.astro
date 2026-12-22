@@ -1,0 +1,7 @@
+---
+import { empresa } from '../dados/empresa.js';
+---
+<header>
+  <a class="assinatura" href="#inicio">{empresa.nome}{empresa.previa && <small>prévia</small>}</a>
+  <a class="pedir" href="#orcamento" data-contador>Orçamento<span class="pedir-numero" data-numero aria-hidden="true"></span><span class="so-leitor" data-descricao></span></a>
+</header>

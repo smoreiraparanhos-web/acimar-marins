@@ -1,8 +1,8 @@
 # Ponto de fusão: projeto do site da ACIMAR
 
 Estado: conceito e direção visual aprovados em 22/12/2026, a partir do protótipo
-(`prototipo/`). As seções "Narrativa" em diante descrevem o site completo e aguardam
-aprovação.
+(histórico do git, `prototipo/`). As seções "Narrativa" em diante descrevem o site completo, também aprovado.
+
 
 ## Intenção
 

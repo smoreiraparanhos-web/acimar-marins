@@ -1,0 +1,10 @@
+---
+/** O aço esfria. As etapas do atendimento entram aqui quando o Acimar confirmar (dados/empresa.js). */
+import { etapas } from '../dados/empresa.js';
+---
+<section id="resfriamento" class="cena" aria-labelledby="t-resfriamento"><div class="texto">
+  <h2 id="t-resfriamento">O calor passa. <span>O serviço fica.</span></h2>
+  {etapas.length > 0 && (
+    <ol class="etapas">{etapas.map((e) => <li><b>{e.nome}</b> {e.texto}</li>)}</ol>
+  )}
+</div></section>

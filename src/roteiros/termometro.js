@@ -1,6 +1,5 @@
 // O termômetro é o menu. Por baixo são links comuns; arrastar é um acréscimo.
 // A escala começa em −18 °C, que vale para a abertura e para a refrigeração.
-export const escalaDe = (pos) => Math.max(0, (pos - 1) / 3);
 
 export function iniciarTermometro(nav, irPara) {
   const trilho = nav.querySelector('[data-trilho]');

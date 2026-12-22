@@ -1,0 +1,20 @@
+---
+/** Gesto: passar pela junta deposita o cordão de solda (roteiros/gestos/solda.js). */
+import { areas } from '../dados/empresa.js';
+const { nome, servicos } = areas.obras;
+---
+<section id="obras" class="cena" aria-labelledby="t-obras"><div class="texto">
+  <h2 id="t-obras">{nome}</h2>
+  <div class="gesto">
+    <p class="dica">Solde da esquerda para a direita.</p>
+    <ul class="juntas">
+      {servicos.map((s) => (
+        <li><label class="solda" data-solda>
+          <input type="checkbox" id={s.id} data-servico={s.nome} autocomplete="off" />
+          <span class="solda-nome">{s.nome}</span>
+          <span class="solda-junta" data-junta aria-hidden="true"><span class="solda-cordao"></span></span>
+        </label></li>
+      ))}
+    </ul>
+  </div>
+</div></section>

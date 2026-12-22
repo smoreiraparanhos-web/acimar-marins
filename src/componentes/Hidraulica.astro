@@ -1,0 +1,21 @@
+---
+/** Gesto: girar o volante do registro abre a água (roteiros/gestos/registro.js). */
+import { areas } from '../dados/empresa.js';
+const { nome, servicos: [s] } = areas.hidraulica;
+const raios = [0, 72, 144, 216, 288];
+---
+<section id="hidraulica" class="cena" aria-labelledby="t-hidraulica"><div class="texto">
+  <h2 id="t-hidraulica">{nome}</h2>
+  <label class="registro gesto" data-registro>
+    <span class="dica">Gire o registro.</span>
+    <input type="checkbox" id={s.id} data-servico={s.nome} autocomplete="off" />
+    <svg class="volante" data-volante viewBox="-100 -100 200 200" aria-hidden="true">
+      <g class="volante-roda">
+        <path class="volante-aro" d="M0-80C14-92 34-88 40-70C58-78 76-64 74-46C92-40 98-20 84-4C96 12 86 32 68 36C68 56 50 68 32 60C24 78 2 82-10 68C-26 80-48 72-52 54C-72 56-86 38-78 20C-94 8-92-16-76-24C-82-44-68-60-50-58C-44-78-20-90 0-80Z" />
+        {raios.map((g) => <path class="volante-raio" d="M0 0V-62" transform={`rotate(${g})`} />)}
+        <circle class="volante-cubo" r="20" /><path class="volante-pino" d="M-9 0H9M0-9V9" />
+      </g>
+    </svg>
+    <span class="registro-nome">{s.nome}</span>
+  </label>
+</div></section>

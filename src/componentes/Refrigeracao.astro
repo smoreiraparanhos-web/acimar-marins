@@ -1,0 +1,18 @@
+---
+/** Gesto: esfregar o bloco derrete o gelo (roteiros/gestos/blocos.js). */
+import { areas } from '../dados/empresa.js';
+const { nome, servicos } = areas.refrigeracao;
+---
+<section id="refrigeracao" class="cena" aria-labelledby="t-refrigeracao"><div class="texto">
+  <h2 id="t-refrigeracao">{nome}</h2>
+  <div class="gesto">
+    <p class="dica">Derreta o que você precisa resolver.</p>
+    <ul class="blocos">
+      {servicos.map((s) => (
+        <li><label class="bloco" data-bloco data-nome={s.nome}>
+          <input type="checkbox" id={s.id} data-servico={s.nome} autocomplete="off" /><span>{s.nome}</span>
+        </label></li>
+      ))}
+    </ul>
+  </div>
+</div></section>

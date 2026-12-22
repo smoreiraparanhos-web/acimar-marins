@@ -1,0 +1,39 @@
+---
+/** Placa final: o pedido, já com o que foi marcado nos ambientes (roteiros/placa.js). */
+import Nome from './Nome.astro';
+import { empresa, areas, locais } from '../dados/empresa.js';
+---
+<section id="orcamento" class="placa" aria-labelledby="t-orcamento">
+  <div class="placa-lado">
+    <div class="gravura" data-gravura><Nome /></div>
+    <address class="placa-dados">
+      <span>{empresa.nome}</span>
+      <span>{empresa.cidade}</span>
+      {empresa.atendimento && <span>{empresa.atendimento}</span>}
+      {empresa.horario && <span>{empresa.horario}</span>}
+      <span>CNPJ {empresa.cnpj}</span>
+    </address>
+  </div>
+  <form class="placa-form" data-orcamento>
+    <h2 id="t-orcamento">Peça um orçamento</h2>
+    <fieldset class="so-js">
+      <legend>O que precisa ser feito?</legend>
+      <div class="chaves">
+        {Object.values(areas).flatMap((a) => a.servicos).map((s) => <button type="button" class="chave" data-para={s.id} aria-pressed="false">{s.nome}</button>)}
+      </div>
+    </fieldset>
+    <fieldset class="so-js">
+      <legend>Que tipo de local?</legend>
+      <div class="chaves">
+        {locais.map((l) => <label class="chave"><input type="radio" name="local" value={l.nome} data-icone={l.icone} autocomplete="off" />{l.nome}</label>)}
+      </div>
+    </fieldset>
+    <label class="campo so-js">Cidade e bairro<input id="onde" name="onde" type="text" maxlength="90" autocomplete="off" /></label>
+    <label class="campo so-js">O que está acontecendo? <small>Opcional</small><textarea id="situacao" name="situacao" rows="2" maxlength="400" autocomplete="off"></textarea></label>
+    <div class="envio">
+      <p class="previa so-js" data-mensagem aria-label="Mensagem que será enviada"></p>
+      <a class="enviar" data-enviar data-numero={empresa.whatsapp} href={`https://wa.me/${empresa.whatsapp}`} target="_blank" rel="noopener noreferrer">Enviar pelo WhatsApp</a>
+      {empresa.previa && <p class="aviso">Site em prévia: este número é de teste e a mensagem não chega a ninguém.</p>}
+    </div>
+  </form>
+</section>

@@ -1,0 +1,43 @@
+/* Fonte, variáveis e regras que valem para a página inteira. */
+@font-face{
+  font-family:"Anybody"; src:url("../fontes/anybody.woff2") format("woff2");
+  font-weight:100 900; font-stretch:50% 150%; font-display:swap;
+}
+/* avanço de um gesto, de 0 a 1; registrado para o CSS poder animar */
+@property --q{syntax:"<number>";inherits:true;initial-value:0}
+
+:root{
+  --geada:#dfe9eb; --noite:#071a1d; --agua:#03312f; --cobre:#cb6f3f; --creme:#fff1e6;
+  --brasa:#ff5a1f; --preto:#050404; --claro:#f3f7f6; --aco:#c9cfd0;
+  --lado:clamp(18px,2.6vw,44px);
+  --firme:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0}
+html{background:var(--geada);-webkit-text-size-adjust:100%}
+/* sem o atalho "font": o minificador juntaria font-stretch em % nele, o que é inválido */
+body{font-family:"Anybody",system-ui,sans-serif;font-size:clamp(1rem,.94rem + .28vw,1.19rem);font-weight:500;font-stretch:88%;line-height:1.42;color:var(--noite);overflow-x:clip;-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-decoration:none}
+ul,ol{list-style:none;padding:0}
+button,input,textarea{font:inherit;font-stretch:inherit;color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+html:not(.js) .so-js{display:none}
+.pular{position:fixed;left:var(--lado);top:-80px;z-index:9;background:var(--noite);color:var(--claro);padding:12px 18px}
+.pular:focus{top:12px}
+
+/* títulos: a largura da letra cresce com a temperatura */
+h2,.lema{font-weight:900;line-height:.86;letter-spacing:-.012em;text-wrap:balance}
+
+/* cabeçalho */
+header{position:absolute;z-index:5;inset:0 0 auto;display:flex;justify-content:space-between;pointer-events:none}
+header a{pointer-events:auto;line-height:1;padding:16px var(--lado) 15px}
+.assinatura,.pedir{white-space:nowrap}
+.assinatura{background:var(--preto);color:var(--claro);font-weight:800;font-stretch:112%;font-size:1.06rem}
+.assinatura small{font-weight:500;font-size:.8rem;font-stretch:88%;margin-left:.7em}
+.pedir{background:var(--brasa);color:var(--preto);font-weight:800;font-stretch:96%;font-size:1.06rem;display:flex;align-items:center;gap:.5em;transition:font-stretch .3s var(--firme)}
+.pedir:active{translate:0 1px}
+@media(hover:hover){.pedir:hover{font-stretch:112%}}
+.pedir-numero:not(:empty){background:var(--preto);color:var(--claro);min-width:1.55em;padding:.28em .3em;margin:-.3em 0;text-align:center;font-stretch:88%}
+@media(max-width:420px){header a{font-size:.96rem}.assinatura{font-stretch:96%}.assinatura small{margin-left:.4em}.pedir{padding-inline:14px}}
+@media(max-width:375px){header a{font-size:.88rem;padding-inline:12px}.assinatura{padding-left:var(--lado);font-stretch:84%}}
+@media(max-width:339px){.assinatura small{display:none}}

@@ -1,0 +1,20 @@
+---
+/** Gesto: levantar a alavanca fecha o circuito (roteiros/gestos/disjuntores.js). */
+import { areas } from '../dados/empresa.js';
+const { nome, servicos } = areas.eletrica;
+---
+<section id="eletrica" class="cena" aria-labelledby="t-eletrica"><div class="texto">
+  <h2 id="t-eletrica">{nome}</h2>
+  <div class="gesto">
+    <p class="dica">Feche o circuito.</p>
+    <ul class="quadro">
+      {servicos.map((s) => (
+        <li><label class="disjuntor" data-disjuntor>
+          <input type="checkbox" id={s.id} data-servico={s.nome} autocomplete="off" />
+          <span class="disjuntor-corpo" aria-hidden="true"><span class="disjuntor-alavanca"></span></span>
+          <span class="disjuntor-nome">{s.nome}</span>
+        </label></li>
+      ))}
+    </ul>
+  </div>
+</div></section>

@@ -1,0 +1,6 @@
+---
+/** O nome em vetor: aparece quando não há 3D. */
+import { letras } from '../cena/letras.js';
+const { largura, altura, d } = letras.paisagem;
+---
+<svg class="nome" viewBox={`0 0 ${largura} ${altura}`} aria-hidden="true"><path d={d} /></svg>

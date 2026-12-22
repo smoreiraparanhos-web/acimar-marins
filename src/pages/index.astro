@@ -1,0 +1,29 @@
+---
+import Base from '../componentes/Base.astro';
+import Cabecalho from '../componentes/Cabecalho.astro';
+import Termometro from '../componentes/Termometro.astro';
+import Abertura from '../componentes/Abertura.astro';
+import Refrigeracao from '../componentes/Refrigeracao.astro';
+import Hidraulica from '../componentes/Hidraulica.astro';
+import Eletrica from '../componentes/Eletrica.astro';
+import Obras from '../componentes/Obras.astro';
+import Resfriamento from '../componentes/Resfriamento.astro';
+import Orcamento from '../componentes/Orcamento.astro';
+---
+<Base
+  titulo="Acimar Marins: refrigeração, hidráulica, elétrica e obras"
+  descricao="Refrigeração comercial e industrial, sistemas hidráulicos, instalações elétricas, reformas, construção e serralheria. Eldorado do Sul, RS. Peça um orçamento pelo WhatsApp."
+>
+  <div class="palco" aria-hidden="true"><canvas data-cena></canvas><canvas data-fagulhas></canvas></div>
+  <Cabecalho />
+  <Termometro />
+  <main>
+    <Abertura />
+    <Refrigeracao />
+    <Hidraulica />
+    <Eletrica />
+    <Obras />
+    <Resfriamento />
+    <Orcamento />
+  </main>
+</Base>

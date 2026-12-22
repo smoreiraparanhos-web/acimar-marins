@@ -1,0 +1,9 @@
+---
+/** O menu do site: uma escala de temperatura arrastável, com quatro links comuns por baixo. */
+import { areas } from '../dados/empresa.js';
+---
+<nav class="termometro" data-termometro aria-label="Especialidades por temperatura">
+  <p class="leitura" aria-hidden="true"><b data-leitura>−18</b> °C</p>
+  <div class="escala" data-trilho aria-hidden="true"><span class="coluna"></span></div>
+  {Object.entries(areas).map(([id, a]) => <a href={`#${id}`}>{a.menu ?? a.nome}</a>)}
+</nav>

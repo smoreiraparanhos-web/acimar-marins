@@ -1,10 +1,12 @@
 // Conversa com a placa de vídeo: compila os programas, envia as texturas e
 // desenha um quadro. A resolução interna se ajusta para manter a fluidez.
-import { VERTICE, RUIDO, CENA } from './sombreador.js';
+import { VERTICE, RUIDO } from './materias/comum.js';
+import { montarCena } from './materias/montar.js';
 
 const LADO_RUIDO = 512;
 
-function programa(gl, fonte) {
+// Começa a compilar sem esperar o resultado: quem espera é ligar().
+function compilar(gl, fonte) {
   const p = gl.createProgram();
   for (const [tipo, texto] of [[gl.VERTEX_SHADER, VERTICE], [gl.FRAGMENT_SHADER, fonte]]) {
     const s = gl.createShader(tipo);
@@ -12,6 +14,9 @@ function programa(gl, fonte) {
   }
   gl.bindAttribLocation(p, 0, 'a');
   gl.linkProgram(p);
+  return p;
+}
+function ligar(gl, p) {
   if (!gl.getProgramParameter(p, gl.LINK_STATUS)) {
     throw new Error(gl.getAttachedShaders(p).map((s) => gl.getShaderInfoLog(s)).join('\n') || gl.getProgramInfoLog(p));
   }
@@ -39,7 +44,8 @@ export class Palco {
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
     this.ruido = this.#ruido();
-    this.cena = programa(gl, CENA);
+    this.paralelo = gl.getExtension('KHR_parallel_shader_compile');
+    this.programas = new Map();
     this.sdf = this.#textura(gl.CLAMP_TO_EDGE); this.mapa = this.#textura(gl.CLAMP_TO_EDGE);
   }
   #textura(borda) {
@@ -49,7 +55,7 @@ export class Palco {
     return t;
   }
   #ruido() {
-    const gl = this.gl, { p, u } = programa(gl, RUIDO), t = this.#textura(gl.REPEAT), q = gl.createFramebuffer();
+    const gl = this.gl, { p, u } = ligar(gl, compilar(gl, RUIDO)), t = this.#textura(gl.REPEAT), q = gl.createFramebuffer();
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, LADO_RUIDO, LADO_RUIDO, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
     gl.bindFramebuffer(gl.FRAMEBUFFER, q);
     gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0);
@@ -57,6 +63,16 @@ export class Palco {
     gl.useProgram(p); gl.uniform1f(u.uLado, LADO_RUIDO); gl.drawArrays(gl.TRIANGLES, 0, 3);
     gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.deleteFramebuffer(q);
     return t;
+  }
+  // Pede com antecedência o programa de uma passagem entre duas matérias.
+  preparar(a, b) {
+    const k = `${a}${b}`;
+    if (!this.programas.has(k)) this.programas.set(k, { p: compilar(this.gl, montarCena(a, b)), u: null });
+    return this.programas.get(k);
+  }
+  pronto(a, b) {
+    const c = this.preparar(a, b);
+    return !!c.u || !this.paralelo || this.gl.getProgramParameter(c.p, this.paralelo.COMPLETION_STATUS_KHR);
   }
   usarCampo(c) {
     const gl = this.gl; this.campo = c;
@@ -72,13 +88,15 @@ export class Palco {
   }
   // Mede os quadros e troca nitidez por fluidez quando o aparelho não acompanha.
   regular(dt) {
-    if (dt > 0.25) return;
+    if (dt > 1) return;                       // volta de aba escondida
     this.medias.push(dt); if (this.medias.length < 24) return;
     const m = this.medias.sort((a, b) => a - b)[12]; this.medias = [];
     if (m > 0.024 && this.escala > 0.4) { this.escala = Math.max(0.4, this.escala * 0.8); this.dimensionar(this.larg, this.alt); }
   }
-  desenhar({ tempo, a, b, frente, olho, matriz, foco, calor }) {
-    const gl = this.gl, { p, u } = this.cena;
+  desenhar({ tempo, a, b, frente, frio, forca, olho, matriz, foco, calor }) {
+    const gl = this.gl, cena = this.preparar(a, b);
+    cena.u ??= ligar(gl, cena.p).u;
+    const { p, u } = cena;
     gl.useProgram(p); gl.viewport(0, 0, this.canvas.width, this.canvas.height);
     [this.sdf, this.mapa, this.ruido].forEach((t, i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t); });
     gl.activeTexture(gl.TEXTURE1);
@@ -88,7 +106,7 @@ export class Palco {
     gl.uniform2f(u.uRes, this.canvas.width, this.canvas.height);
     gl.uniform2f(u.uCampo, this.campo.W, this.campo.H);
     gl.uniform1f(u.uTempo, tempo); gl.uniform1f(u.uFrente, frente); gl.uniform1f(u.uFoco, foco);
-    gl.uniform1i(u.uA, a); gl.uniform1i(u.uB, b);
+    gl.uniform1f(u.uFrio, frio); gl.uniform1f(u.uForca, forca);
     gl.uniform3fv(u.uOlho, olho); gl.uniformMatrix3fv(u.uCam, false, matriz);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }

@@ -1,0 +1,68 @@
+/* Um gesto por ambiente. Em todos, a caixa de seleção cobre o controle e é ela
+   que recebe clique, teclado e leitor de tela; --q (0 a 1) desenha o avanço. */
+.gesto input[type=checkbox]{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.gesto label,label.gesto{position:relative;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+:is(.bloco,.registro,.disjuntor,.solda):has(:focus-visible){outline:3px solid currentColor;outline-offset:5px}
+.dica{display:block;width:max-content;max-width:100%;font-weight:600;line-height:1.1;margin-bottom:6px;background:var(--preto);color:var(--claro);padding:.6em .8em .52em}
+html:not(.js) :is(.dica,.volante,.disjuntor-corpo,.solda-junta){display:none}
+html:not(.js) .gesto input{pointer-events:none}
+
+/* refrigeração: bloco de gelo com o nome gravado no aço por baixo */
+.blocos{display:grid;gap:6px;max-width:22rem}
+.bloco{display:block;overflow:hidden;font-weight:800;line-height:1.08;background:linear-gradient(#fbfefe,#cfe3e8 78%,#8fc6d2);color:var(--noite);transition:--q .5s var(--firme);--b:calc(var(--q)*112%)}
+.bloco span,.bloco::after{display:block;padding:.86em 1em .8em}
+.bloco::after{content:attr(data-nome);position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,#0c1012,#2c3336 60%,#0c1012);color:var(--claro);
+  clip-path:polygon(0 0,calc(var(--b) - 4%) 0,calc(var(--b) - 9%) 16%,calc(var(--b) - 3%) 31%,calc(var(--b) - 11%) 47%,calc(var(--b) - 5%) 62%,calc(var(--b) - 12%) 80%,calc(var(--b) - 6%) 100%,0 100%)}
+
+/* hidráulica: volante do registro */
+.registro{display:grid;grid-template:auto 1fr/minmax(0,13rem) auto;column-gap:1.4rem;font-weight:700;line-height:1.15;align-items:end}
+.volante{grid-area:1/2/3/3;width:clamp(120px,14vw,190px);touch-action:none;position:relative;z-index:1;cursor:grab;overflow:visible}
+.girando .volante{cursor:grabbing}
+.volante-roda{transform:rotate(calc(var(--q)*270deg))}
+.registro:not(.girando){transition:--q .7s var(--firme)}
+.volante-aro{fill:none;stroke:var(--brasa);stroke-width:17;stroke-linejoin:round}
+.volante-raio{stroke:var(--brasa);stroke-width:13}
+.volante-cubo{fill:var(--brasa)} .volante-pino{stroke:var(--preto);stroke-width:5}
+.registro .dica{margin:0}
+#obras .dica{padding-inline:0;background:none}
+.registro-nome{align-self:start;margin-top:.5rem;border-bottom:4px solid #ffffff59;padding-bottom:.45rem;background:linear-gradient(var(--brasa),var(--brasa)) 0 100%/calc(var(--q)*100%) 4px no-repeat;background-origin:border-box;background-clip:border-box}
+
+/* elétrica: disjuntores */
+.quadro{display:flex;gap:4px}
+.disjuntor{display:grid;width:clamp(116px,10.5vw,150px);background:var(--preto);color:var(--creme);padding:12px;gap:10px;font-weight:700;line-height:1.1}
+.disjuntor-corpo{position:relative;height:clamp(84px,15svh,128px);background:#2a1b14;overflow:hidden}
+.disjuntor-corpo::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:6px;margin-left:-3px;background:linear-gradient(#0000 50%,#7a3b1e 0)}
+.disjuntor-alavanca{position:absolute;left:14%;right:14%;top:52%;height:40%;background:linear-gradient(#efe3d8 0 72%,#a99686 0);transition:top .16s cubic-bezier(.5,0,.9,.5),background-color .16s}
+.disjuntor:has(:checked) .disjuntor-alavanca{top:8%;background:linear-gradient(#b93a0c 0 26%,var(--brasa) 0)}
+.disjuntor:has(:checked) .disjuntor-corpo::before{background:#ffd9a8}
+.disjuntor-nome{min-height:2.2em}
+
+/* obras: juntas soldadas */
+.juntas{display:grid;gap:4px;width:clamp(14rem,24vw,24rem)}
+.solda{display:grid;grid-template-columns:6.8em minmax(0,1fr);align-items:center;gap:.8rem;font-weight:800;min-height:44px}
+.solda-junta{position:relative;height:16px;background:linear-gradient(#0000 7px,#6d7274 7px 9px,#0000 9px)}
+/* escamas do cordão: frias e azuladas atrás, em brasa na ponta */
+.solda-cordao{position:absolute;inset:0;width:calc(var(--q)*100%);transition:width .5s var(--firme);
+  background:linear-gradient(90deg,#0000 calc(100% - 60px),#ff5a1f 100%),radial-gradient(circle at 1px 50%,#4d5a66 0 5px,#aab6bd 6px 7px,#2a3138 8.5px 100%) 0 0/9px 100%;border-radius:8px}
+.solda:hover .solda-cordao{transition-duration:.08s}
+.solda:has(:checked) .solda-nome{color:var(--brasa)}
+
+@media(max-width:760px),(max-aspect-ratio:95/100){
+  .blocos{max-width:none;gap:4px}
+  .bloco span,.bloco::after{padding:.72em .9em .66em}
+  .registro{grid-template-columns:minmax(0,1fr) auto}
+  .volante{width:112px}
+  .quadro li{flex:1;max-width:220px}
+  .disjuntor{width:auto;height:100%;grid-template-columns:clamp(36px,11vw,52px) minmax(0,1fr);align-items:center;font-stretch:64%;font-size:.94em;padding:10px;gap:8px}
+  .disjuntor-corpo{height:76px}
+  .disjuntor-nome{min-height:0}
+  .juntas{width:auto;gap:0}
+}
+@media(max-height:480px) and (min-width:761px){
+  .volante{width:92px}
+  .bloco span,.bloco::after{padding:.6em .8em .5em}
+  .disjuntor-corpo{height:58px} .solda{min-height:34px}
+  .vivo #obras .gesto{background:var(--preto);padding:4px 12px}
+  .dica{margin-bottom:.35rem}
+}
+@media(prefers-reduced-motion:reduce){.gesto,.gesto *{transition:none!important}}

@@ -1,0 +1,15 @@
+{
+  "name": "acimar-marins",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node ferramentas/hash-csp.mjs",
+    "preview": "astro preview",
+    "test": "node --test testes/*.test.mjs",
+    "test:navegador": "node testes/navegador.cjs"
+  },
+  "dependencies": { "astro": "7.5.2" }
+}

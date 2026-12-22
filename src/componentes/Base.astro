@@ -1,0 +1,35 @@
+---
+import '../estilos/base.css';
+import '../estilos/cenas.css';
+import '../estilos/termometro.css';
+import '../estilos/gestos.css';
+import '../estilos/placa.css';
+import fonte from '../fontes/anybody.woff2?url';
+import { empresa } from '../dados/empresa.js';
+interface Props { titulo: string; descricao: string }
+const { titulo, descricao } = Astro.props;
+const endereco = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : null;
+---
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <title>{titulo}</title>
+  <meta name="description" content={descricao} />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#050404" />
+  {empresa.previa && <meta name="robots" content="noindex" />}
+  <meta property="og:title" content={titulo} />
+  <meta property="og:description" content={descricao} />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  {endereco && <link rel="canonical" href={endereco} />}
+  <link rel="icon" href={`${import.meta.env.BASE_URL}icone.svg`} type="image/svg+xml" />
+  <link rel="preload" href={fonte} as="font" type="font/woff2" crossorigin />
+</head>
+<body>
+  <a class="pular" href="#orcamento">Pular para o orçamento</a>
+  <slot />
+  <script>import '../roteiros/principal.js';</script>
+</body>
+</html>

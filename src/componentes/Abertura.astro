@@ -1,0 +1,10 @@
+---
+import Nome from './Nome.astro';
+import { empresa } from '../dados/empresa.js';
+---
+<section id="inicio" class="cena"><div class="texto">
+  <h1 class="so-leitor">{empresa.nome}</h1>
+  <Nome />
+  <p class="lema">Do gelo ao aço.</p>
+  <p>Refrigeração, hidráulica, elétrica e obras para indústrias, comércios e residências. <span class="lugar">{empresa.cidade}.</span></p>
+</div></section>

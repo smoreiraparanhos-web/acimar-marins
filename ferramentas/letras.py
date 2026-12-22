@@ -1,4 +1,4 @@
-"""Gera prototipo/roteiros/letras.js: o contorno de ACI/MAR em dois formatos.
+"""Gera src/cena/letras.js: o contorno de ACI/MAR em dois formatos.
 
 As duas linhas têm a mesma largura. Isso é obtido pelo eixo de largura da própria
 fonte (não por esticar o desenho), então a espessura das hastes continua correta.
@@ -12,7 +12,7 @@ from fontTools.varLib.instancer import instantiateVariableFont
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 
-RAIZ = Path(__file__).resolve().parent.parent / "prototipo"
+RAIZ = Path(__file__).resolve().parent.parent / "src"
 FONTE = RAIZ / "fontes" / "anybody.woff2"
 ENTRELETRA, ENTRELINHA = 0.045, 0.075  # em alturas de maiúscula
 
@@ -43,10 +43,12 @@ def ajustar(texto, alvo, a=50, b=150):
 
 
 def bloco(largura_aci):
-    alvo = linha("ACI", largura_aci)[0]
+    # MAR é mais largo que ACI: no formato estreito é ele que define o limite
+    alvo = max(linha("ACI", largura_aci)[0], linha("MAR", 50)[0])
     d = ""
-    for n, (texto, w) in enumerate((("ACI", largura_aci), ("MAR", ajustar("MAR", alvo)))):
+    for n, (texto, w) in enumerate((("ACI", ajustar("ACI", alvo)), ("MAR", ajustar("MAR", alvo)))):
         _, pecas, alt, glifos = linha(texto, w)
+        assert abs(linha(texto, w)[0] - alvo) < 0.01, f"{texto} não cabe na largura"
         base = 1 + n * (1 + ENTRELINHA)
         for g, dx in pecas:
             caneta = SVGPathPen(glifos, ntos=lambda v: f"{v:.4f}".rstrip("0").rstrip("."))
@@ -56,7 +58,7 @@ def bloco(largura_aci):
 
 
 saida = {"paisagem": bloco(150), "retrato": bloco(68)}
-(RAIZ / "roteiros" / "letras.js").write_text(
+(RAIZ / "cena" / "letras.js").write_text(
     "// Gerado por ferramentas/letras.py. Unidade: altura da maiúscula = 1.\n"
     f"export const letras = {json.dumps(saida, indent=2)};\n", encoding="utf-8")
 for k, v in saida.items(): print(k, v["largura"], v["altura"], len(v["d"]))
