@@ -1,7 +1,8 @@
 # Ponto de fusão: projeto do site da ACIMAR
 
-Estado: conceito aprovado em 22/12/2026. O protótipo da abertura (`prototipo/`) testa a
-parte mais arriscada antes de o site ser construído.
+Estado: conceito e direção visual aprovados em 22/12/2026, a partir do protótipo
+(`prototipo/`). As seções "Narrativa" em diante descrevem o site completo e aguardam
+aprovação.
 
 ## Intenção
 
@@ -30,14 +31,67 @@ em um toque, a qualquer momento.
 
 ## Narrativa
 
-1. **Abertura:** ACIMAR em gelo, maior que a tela. O calor do cursor revela o metal.
-2. **Marca:** o gelo cede e o nome muda de matéria com a rolagem.
-3. **Especialidades:** quatro ambientes, cada um com composição e gesto próprios
-   (descongelar, abrir o registro, fechar o circuito, puxar o cordão de solda).
-4. **Trabalho:** do chamado à entrega, contado pelo resfriamento do aço. Depende de o
-   Acimar confirmar as etapas.
-5. **Projetos reais:** só entra com fotos, local e tipo de serviço fornecidos.
-6. **Orçamento:** o aço vira placa gravada, com o pedido pelo WhatsApp.
+A temperatura sobe até o aço fundir e depois desce sozinha. O visitante aquece a matéria;
+o trabalho do Acimar a deixa pronta.
+
+| Cena | Leitura | O que acontece |
+|---|---|---|
+| 1. Abertura | −18 °C | como no protótipo aprovado |
+| 2. Refrigeração | −18 °C | ambiente interativo |
+| 3. Hidráulica | 20 °C | ambiente interativo |
+| 4. Elétrica | 70 °C | ambiente interativo |
+| 5. Obras | 1.500 °C | ambiente interativo |
+| 6. Resfriamento | 1.500 → 25 °C | como o serviço é feito, enquanto o aço endurece |
+| 7. Placa | 25 °C | pedido de orçamento, sobre o nome em aço frio e gravado |
+
+### Os gestos montam o orçamento
+
+Cada especialidade tem um gesto. Fazer o gesto marca aquela especialidade, e a placa final
+já chega preenchida. Assim a interação nunca é só enfeite.
+
+| Ambiente | Gesto | Especialidades marcadas |
+|---|---|---|
+| Refrigeração | aquecer a peça até o gelo soltar | comercial; industrial; montagem de câmaras |
+| Hidráulica | girar o registro até a água correr | instalação e manutenção |
+| Elétrica | fechar o disjuntor; a corrente corre pelos fios | instalações; manutenção |
+| Obras | puxar um cordão de solda sobre o nome do serviço | reformas; construção; serralheria |
+
+Por baixo de cada gesto há uma caixa de seleção comum, com o nome do serviço sempre
+visível. Um toque, a barra de espaço ou um leitor de tela fazem o mesmo que o gesto.
+Desmarcar desfaz: o gelo volta, o registro fecha.
+
+### Resfriamento
+
+As etapas do atendimento aparecem gravadas no aço conforme ele escurece, uma por vez.
+O texto depende de o Acimar confirmar as etapas. Sem confirmação, a cena mostra só a
+transformação e a frase de passagem, sem prometer procedimento.
+
+### Projetos reais
+
+Não há galeria. Cada trabalho aparece no ambiente da sua matéria: a câmara frigorífica
+entre o gelo, o quadro elétrico entre os fios. A foto ocupa a tela inteira por trás das
+letras e é revelada pela frente de calor. Dados: foto, serviço, local e ano. Ambiente sem
+trabalho cadastrado simplesmente não tem essa passagem.
+
+### Orçamento
+
+- Campos: especialidades (já marcadas), tipo de local (indústria, comércio, residência),
+  cidade e bairro, e o que está acontecendo (opcional).
+- A placa mostra a mensagem se formando, e o botão abre o WhatsApp com ela pronta:
+
+      Olá! 👋 Vim pelo site e quero um orçamento.
+
+      🔧 Serviços: Refrigeração industrial, Manutenção elétrica
+      🏭 Local: Indústria
+      📍 Onde: (cidade e bairro)
+      📝 Situação: (texto)
+
+      Qual o valor e quando pode vir?
+
+- Linha sem resposta não entra. Nada é guardado nem enviado a outro serviço.
+- "Orçamento" fica fixo na faixa do termômetro, com a quantidade de serviços marcados,
+  e leva à placa de qualquer ponto do site.
+- Sem JavaScript, o botão abre a conversa sem mensagem pronta.
 
 ## Sistema
 
@@ -61,7 +115,41 @@ O conceito apresentado previa Three.js. A troca acontece porque a cena é uma ú
 que muda de volume, e malhas 3D prontas não derretem. GSAP e Lenis só entram no site
 completo se algum capítulo precisar; a abertura não precisa.
 
-Base do site completo: Astro, saída estática.
+Base do site completo: Astro, saída estática. O motor do protótipo é aproveitado, dividido em
+módulos menores e coberto por testes; o restante é escrito de novo.
+
+## Organização do código
+
+    src/
+      dados/        empresa.js (contato, áreas, etapas) e trabalhos.js
+      componentes/  uma cena por arquivo, mais Termometro, Placa e Assinatura
+      cena/         motor WebGL: palco, campo, calor, câmera e um sombreador por matéria
+      roteiros/     seleção de serviços, mensagem do WhatsApp, rolagem
+      estilos/      variáveis, base e fontes
+    ferramentas/    geração das letras
+    testes/         regras (mensagem, seleção, roteiro) e navegador
+
+- Conteúdo só em `dados/`: trocar telefone, etapa ou trabalho não exige mexer em código.
+- Um sombreador por matéria, compilado sob demanda, para a abertura carregar mais rápido.
+- A seleção de serviços vive nas caixas de seleção da página. Cena e placa leem dali, então
+  não existem duas versões do mesmo estado.
+
+## Metas
+
+- Texto da abertura visível antes do 3D. Página inicial abaixo de 250 KB, sem fotos.
+- Pelo menos 30 quadros por segundo num celular intermediário, medido em aparelho real.
+- Nenhuma dependência de terceiros em execução; política de segurança (CSP) sem exceções.
+
+## Etapas de construção
+
+1. Base em Astro com o motor do protótipo e a abertura.
+2. Quatro ambientes com gestos e seleção.
+3. Resfriamento, placa e mensagem do WhatsApp.
+4. Projetos reais (quando houver material).
+5. SEO, acessibilidade, desempenho e publicação.
+
+Cada etapa termina com uma prévia para conferência. Enquanto o WhatsApp for de teste, o site
+fica marcado como prévia e fora dos buscadores.
 
 ## Exigências
 
