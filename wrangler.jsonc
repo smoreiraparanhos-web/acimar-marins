@@ -1,0 +1,7 @@
+{
+  // Publicação no Cloudflare Workers: só arquivos estáticos, sem código de servidor.
+  // O nome precisa ser o mesmo do projeto no painel do Cloudflare.
+  "name": "acimar-marins",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./dist" }
+}
